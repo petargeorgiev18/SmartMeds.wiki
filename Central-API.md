@@ -12,6 +12,13 @@
 
 ## Requests
 * POST /requests/create - create request (body: {long from, long to, int amount, long medicineFK, date expirationDate})
+* GET /requests/get/{id} - returns request by id
+* GET /requests/get-all - returns all requests
+* DELETE requests/delete/{id} - deletes request by id
+* PUT requests//update-status/{id} - updates the status of a request (query param: {string status})
+* GET requests/get-to-hospital/{id} - gets all requests to the hospital with given id
+* GET requests/get-from-hospital/{id} - gets all requests from the hospital with given id
+* GET requests/get-about-hospital/{id} - gets all requests from or to the hospital with given id
 
 # Models
 
