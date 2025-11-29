@@ -4,7 +4,7 @@
 * GET /hospitals/get/{id} - get hospital by id 
 
 ## Listings
-* POST /listings/create - create new listing (body: {double price, date expiration, int quantity, long medicineFK}, query param: {long hospitalId})
+* POST /listings/create - create new listing (body: {double price, date expirationDate, int quantity, long medicineFK}, query param: {long hospitalId})
 * GET /listings/get-all - gets all listings
 * GET /listings/get-by-hospital - get listings for hospital (query param: {long hospitalId})
 * GET /listings/get/{id} - get listing by id
@@ -12,3 +12,32 @@
 
 ## Requests
 * POST /requests/create - create request (body: {long from, long to, int amount, long medicineFK, date expirationDate})
+
+# Models
+
+## Hospital
+
+* long id - generated
+* string name - size [1, 50]
+* string city - size [1, 100]
+* string address - non-empty
+* List<Listings> listings - one to many
+
+## Listing
+
+* long id - generated
+* double price
+* int quantity > 1
+* date expirationDate
+* long medicineFK - unique
+* Hospital hospital = Many to one
+
+## Request
+
+* Hospital from
+* Hospital to
+* int amount
+* long medicineFK
+* date expirationDate
+* date postedAt
+* string status = "PENDING". Size in [5, 20]
